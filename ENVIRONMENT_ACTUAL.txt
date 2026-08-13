@@ -1,0 +1,30 @@
+# ENVIRONMENT_ACTUAL — versions that produced the FINAL reported numbers
+# Verified 2026-07-14 from the `qiskit=… qml=…` stamp written into every formal run log
+# (run_qml_bench_v8.py line 376). Use THIS to reproduce the paper exactly.
+#
+# Confirmed identical across all 5 manuscript-feeding output folders:
+#   outputs_gate1/gate1_formal.log
+#   outputs_caseA_dim/dimension_full.log
+#   outputs_caseD/cased_full.log
+#   outputs_v8_6_formal/formal_execution_v2.log
+#   outputs_v8_7_formal/formal_execution.log
+
+python==3.13.9
+qiskit==1.4.6
+qiskit-machine-learning==0.8.4
+qiskit-aer            # CPU build
+qiskit-algorithms
+scikit-learn
+pandas
+numpy
+scipy
+matplotlib
+
+# Platform: Linux (WSL2, kernel 6.6.87.2-microsoft-standard-WSL2, x86_64)
+# Device:   CPU for ALL reported runs
+#   - noise grid (depol>0):  sim_method=density_matrix, dev=CPU
+#   - all other experiments: sim_method=statevector,    dev=CPU
+#
+# NOTE: environment.yml / requirements_lock.txt in this folder pin qiskit 2.4.2 / qml 0.9.0.
+# That is an ALTERNATE validated environment; it was NOT used for the reported numbers.
+# (qiskit 2.4.2 appears only in the old outputs_qnn_pilot/ runtime log, which is not part of this paper.)

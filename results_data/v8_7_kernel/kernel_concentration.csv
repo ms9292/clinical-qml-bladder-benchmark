@@ -1,0 +1,2 @@
+mean_off_diagonal,var_off_diagonal,mean_train_test_similarity,kernel_target_alignment_train,kernel_target_alignment_test
+0.0680825207946696,0.004792955612764025,0.06684573174725733,0.35777453392575637,0.34099649553901934

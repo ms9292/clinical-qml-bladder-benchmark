@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated article."
+title: "clinical-qml-bladder-benchmark: honesty-first clinical QML benchmark (VQC/QSVC vs calibrated classical) for bladder cancer tabular prediction"
+authors:
+  - family-names: Song
+    given-names: Gyuseon
+  - family-names: Bae
+    given-names: Yeong Jo
+  - family-names: Kim
+    given-names: Myung Soo
+    email: uromskim@ewha.ac.kr
+    orcid: "https://orcid.org/0000-0003-1456-2154"
+repository-code: "https://github.com/ms9292/clinical-qml-bladder-benchmark"
+license: MIT
+preferred-citation:
+  type: article
+  title: "A clinical benchmark of Qiskit-based variational quantum classifiers and quantum kernels for bladder cancer tabular prediction"
+  authors:
+    - family-names: Song
+      given-names: Gyuseon
+    - family-names: Bae
+      given-names: Yeong Jo
+    - family-names: Kim
+      given-names: Myung Soo
+  journal: "Scientific Reports"
+  year: 2026
+  notes: "DOI to be added on acceptance."

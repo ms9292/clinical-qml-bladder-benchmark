@@ -1,0 +1,15 @@
+name: qnn-reported
+channels: [conda-forge]
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+    - qiskit==1.4.6
+    - qiskit-machine-learning==0.8.4
+    - qiskit-aer
+    - qiskit-algorithms
+    - scikit-learn
+    - pandas
+    - numpy
+    - scipy
+    - matplotlib
