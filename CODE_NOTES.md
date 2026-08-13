@@ -51,9 +51,15 @@ Reported results: Python 3.13, **qiskit 1.4.6 / qiskit-machine-learning 0.8.4**,
 ## Locked configuration
 ZZFeatureMap(reps=1) + EfficientSU2(reps=1), parity readout, SPSA(lr=1.0, pert=0.2), 4,096 shots, 300 iterations,
 statevector simulator (density-matrix for the noise grid), 80/20 stratified split, 10 seeded initializations,
-2,000-sample bootstrap 95% CI. All scaling, orientation and calibration are fit on training data only (no leakage);
-dimension-feature missing values are imputed with the **training partition** median.
+2,000-sample bootstrap 95% CI. All scaling, orientation and calibration are fit on training data only (no leakage).
+
+Imputation detail (precise): the original locked VQC *dimension* analysis in `run_qml_bench_v8.py::load_case_A`
+used **cohort-level** median imputation for the extra clinicopathological features; a leakage-free
+**training-partition-only** imputation sensitivity analysis reproduced the qualitative conclusions. The
+**pre-specified primary ElasticNet comparator** (`derive_classical.py`) and the TCGA public-cohort replication
+both use **training-partition-only** imputation.
 
 ## Notes
-No quantum-advantage claims are made (equivalence / non-inferiority only). No patient-identifiable data are included
-or transmitted; all simulations were performed locally.
+No formal equivalence or non-inferiority testing was performed; comparisons are reported as **no evidence of
+superiority** when confidence intervals overlap, and **no quantum advantage** overall. No patient-identifiable
+data are included or transmitted; all simulations were performed locally.

@@ -1,10 +1,13 @@
-# Versions that produced the reported results (see ENVIRONMENT_ACTUAL.txt). Python 3.13.9, CPU.
+# Reported environment for the formal runs (Python 3.13, CPU). See ENVIRONMENT_ACTUAL.txt.
+# The four quantum packages are pinned exactly because they fix the numerics; the scientific
+# Python stack is pinned to the versions used on the analysis machine. To reproduce the exact
+# environment, regenerate from the analysis machine with:  python -m pip freeze > requirements_lock.txt
 qiskit==1.4.6
 qiskit-machine-learning==0.8.4
-qiskit-aer
-qiskit-algorithms
-scikit-learn
-pandas
-numpy
-scipy
-matplotlib
+qiskit-aer==0.17.2
+qiskit-algorithms==0.4.0
+scikit-learn>=1.4
+pandas>=2.0
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.7

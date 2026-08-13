@@ -3,9 +3,9 @@
 Reproducible code for the paper:
 
 > **A clinical benchmark of Qiskit-based variational quantum classifiers and quantum kernels for bladder cancer tabular prediction**
-> Gyuseon Song, Yeong Jo Bae, Myung Soo Kim (corresponding). *Scientific Reports* (under review).
+> Gyuseon Song, Yeong Jo Bae, Myung Soo Kim (corresponding). *Scientific Reports* (prepared for submission).
 
-An **honesty-first** benchmark comparing Qiskit variational quantum classifiers (VQC) and quantum-kernel classifiers (QSVC) against calibrated classical machine-learning models on a single-institution radical-cystectomy bladder-cancer cohort, plus an **external replication on the public TCGA-BLCA cohort**. The study reports an equivalence / no-quantum-advantage result with rigorous leakage control, bootstrap confidence intervals, calibration and decision-curve analysis. No superiority is claimed.
+A **reproducibility-focused** benchmark comparing Qiskit variational quantum classifiers (VQC) and quantum-kernel classifiers (QSVC) against calibrated classical machine-learning models on a single-institution radical-cystectomy bladder-cancer cohort, plus an **independent public-cohort replication on TCGA-BLCA**. The study reports a **no-evidence-of-superiority / no-quantum-advantage** result with rigorous leakage control, bootstrap confidence intervals, calibration and decision-curve analysis. No formal equivalence or non-inferiority testing was performed; no superiority is claimed.
 
 ## What is (and isn't) here
 - **Code**: the locked benchmark pipeline, leakage-free classical derivation, and figure-generation scripts.
@@ -26,15 +26,16 @@ pip install -r requirements_reported.txt               # qiskit 1.4.6, qiskit-ma
 python make_figures.py
 
 # 2) end-to-end pipeline sanity on synthetic data (no patient data)
-python make_synthetic_data.py && python smoke_test.py     # prints SMOKE TEST PASSED
+python smoke_test.py          # generates synthetic data internally, then prints SMOKE TEST PASSED
 
-# 3) external replication on public TCGA-BLCA (see tcga_external_replication/README_TCGA.md)
+# 3) independent public-cohort replication on TCGA-BLCA (see tcga_external_replication/README_TCGA.md)
 cd tcga_external_replication
 python build_tcga_cohort.py <path>/data_clinical_patient.txt tcga_blca_caseA.csv   # n=285, events=144
 python preflight.py            # prints PASS
-python run_tcga_replication.py formal
+python make_tcga_figure.py     # regenerates Supplementary Figure S9 from frozen outputs (no patient data)
+python run_tcga_replication.py formal   # re-runs the full VQC/QSVC benchmark (optional; outputs already frozen)
 ```
-Expected values for every figure are listed in `VERIFY.md`. The external-replication cohort CSV and frozen `out_tcga_formal/` outputs are included, so Table S13 / Fig. S9 regenerate offline.
+Expected values for every figure are listed in `VERIFY.md`. The public-cohort dataset CSV and frozen `out_tcga_formal/` outputs are included, so **Table S13 and Fig. S9 regenerate offline** via `make_tcga_figure.py` without re-running the quantum simulations.
 
 ## Key result (verified)
 On both the single-institution cohort and the independent TCGA-BLCA cohort, neither VQC nor QSVC exceeded the pre-specified calibrated ElasticNet comparator; the VQC was unstable across seeds and the QSVC overfit. See the paper for full numbers and confidence intervals.

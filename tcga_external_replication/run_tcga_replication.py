@@ -5,7 +5,9 @@
 #   python3 run_tcga_replication.py smoke   # seeds=2 maxiter=30 shots=1024
 #   python3 run_tcga_replication.py formal  # seeds=10 maxiter=300 shots=4096  (LOCKED, reported env)
 import sys, os, time, json
-HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
+HERE=os.path.dirname(os.path.abspath(__file__))
+ROOT=os.path.dirname(HERE)          # run_qml_bench_v8.py lives in the repository root
+sys.path.insert(0,HERE); sys.path.insert(0,ROOT)
 import numpy as np, pandas as pd
 import run_qml_bench_v8 as rqb
 from sklearn.model_selection import train_test_split
