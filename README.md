@@ -11,7 +11,7 @@ A **reproducibility-focused** benchmark comparing Qiskit variational quantum cla
 - **Code**: the locked benchmark pipeline, leakage-free classical derivation, and figure-generation scripts.
 - **Frozen de-identified result CSVs** (`results_data/`, `tcga_external_replication/out_tcga_formal/`) so every figure/table regenerates **without any patient data**.
 - **A synthetic-data smoke test** so the pipeline can be exercised end-to-end with no real data.
-- **No patient data.** The single-institution clinical data are not distributed here (IRB EUMC 2025-04-042; available from the corresponding author on reasonable request, subject to institutional approval). The external cohort is the public, de-identified TCGA-BLCA dataset (cBioPortal PanCancer Atlas 2018).
+- **No private single-institution patient-level data are included.** A de-identified analytic dataset derived from the public TCGA-BLCA cohort (`tcga_external_replication/tcga_blca_caseA.csv`) is supplied for reproducibility. The single-institution clinical data are not distributed here (IRB EUMC 2025-04-042; available from the corresponding author on reasonable request, subject to institutional approval). The public cohort is the de-identified TCGA-BLCA dataset (cBioPortal PanCancer Atlas 2018).
 
 ## Environment (reported)
 ```bash

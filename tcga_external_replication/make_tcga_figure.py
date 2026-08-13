@@ -19,10 +19,11 @@ def row(df, name, ens):
     return r.test_auc, r.auc_ci_lo, r.auc_ci_hi
 
 EN_s = row(cl, "ElasticNet", False); EN_e = row(cl, "ElasticNet", True)
+q0 = q[q.seed == 0].iloc[0]        # representative seed 0: point estimate AND its own bootstrap CI (matched estimand)
 items = [
     ("Dummy (prior)",              *row(cl, "Dummy", False),   "#999999"),
     ("VQC ensemble (quantum)",     vs["ensemble_meanprob_auc"], vs["ensemble_ci"][0], vs["ensemble_ci"][1], "#c0392b"),
-    ("QSVC median (quantum)",      q.test_auc.median(), q.auc_ci_lo.median(), q.auc_ci_hi.median(), "#c0392b"),
+    ("QSVC seed 0 (quantum)",      q0.test_auc, q0.auc_ci_lo, q0.auc_ci_hi, "#c0392b"),
     ("HistGB",                     *row(cl, "HistGB", False),  "#2c3e50"),
     ("RF",                         *row(cl, "RF", False),      "#2c3e50"),
     ("SVM-RBF",                    *row(cl, "SVM_RBF", False), "#2c3e50"),

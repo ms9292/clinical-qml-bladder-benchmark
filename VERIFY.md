@@ -9,3 +9,20 @@
 - **Figure S8 (bandwidth):** QSVC test AUC peaks 0.666 (γ=0.25); tuned classical RBF 0.701.
 
 If your regenerated figures match these values and the submission figures, the package is verified.
+
+## TCGA-BLCA independent public-cohort replication (Table S13 / Fig. S9)
+Regenerate with `python tcga_external_replication/make_tcga_figure.py`. Expected key values
+(from `tcga_external_replication/out_tcga_formal/`; cohort n=285, 144 deaths, 50.5%):
+
+| Model | Value (95% CI or range) |
+|---|---|
+| ElasticNet, single | 0.646 (0.495–0.785) |
+| ElasticNet, bootstrap ensemble | 0.682 (0.533–0.817) |
+| VQC, 10-seed ensemble | 0.408 (0.262–0.557); median seed 0.466; 0/10 seeds ≥0.60 |
+| QSVC, seed 0 test | 0.458 (95% CI 0.316–0.616) |
+| QSVC, median test across 10 seeds | 0.458 (range 0.455–0.459) |
+| QSVC, median training | 0.935 (range 0.932–0.938) |
+| Dummy (prior) | 0.500 (0.500–0.500) |
+
+Figure S9a plots the **representative QSVC seed 0** (point + its own bootstrap CI) so the point
+estimate and interval share one estimand; Table S13 additionally lists the 10-seed median with its range.
