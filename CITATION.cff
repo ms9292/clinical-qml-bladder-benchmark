@@ -11,6 +11,8 @@ authors:
     email: uromskim@ewha.ac.kr
     orcid: "https://orcid.org/0000-0003-1456-2154"
 repository-code: "https://github.com/ms9292/clinical-qml-bladder-benchmark"
+version: "v1.0.0-submission"
+date-released: "2026-08-13"
 license: MIT
 preferred-citation:
   type: article
